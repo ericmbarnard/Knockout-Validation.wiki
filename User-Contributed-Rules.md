@@ -334,3 +334,30 @@ validation.rules['creditCard'] = {
 	message: 'Card number not valid.'
 };
 ```
+####isUnique####
+````javascript
+/* Validates that all values in an array are unique. 
+To initialize the simple validator provide an array to compare against. 
+By default this will simply compare do an exactly equal (===) operation against each element in the supplied array.
+For a little more control, initialize the validator with an object instead. The object should contain two properties: array and predicate. 
+The predicate option enables you to provide a function to define equality. The array option can be observable. */
+
+ko.validation.rules['isUnique'] = {
+    validator: function (newVal, options) {
+        if (options.predicate && typeof options.predicate !== "function")
+            throw new Error("Invalid option for isUnique validator. The 'predicate' option must be a function.");
+
+        var array = options.array || options;
+        var count = 0;
+        ko.utils.arrayMap(ko.utils.unwrapObservable(array), function(existingVal) {
+            if (equalityDelegate()(existingVal, newVal)) count++;
+        });
+        return count < 2;
+        
+        function equalityDelegate() {
+            return options.predicate ? options.predicate : function(v1, v2) { return v1 === v2; };
+        }
+    },
+    message: 'This value is a duplicate',
+};
+````
