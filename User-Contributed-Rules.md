@@ -335,12 +335,24 @@ validation.rules['creditCard'] = {
 };
 ```
 ####isUnique####
-````javascript
+```javascript
 /* Validates that all values in an array are unique. 
 To initialize the simple validator provide an array to compare against. 
 By default this will simply compare do an exactly equal (===) operation against each element in the supplied array.
 For a little more control, initialize the validator with an object instead. The object should contain two properties: array and predicate. 
-The predicate option enables you to provide a function to define equality. The array option can be observable. */
+The predicate option enables you to provide a function to define equality. The array option can be observable. 
+
+SIMPLE EXAMLE::
+model.thisProp.extend({ isUnique: model.thoseProps });
+
+COMPLEX EXAMLE::
+model.selectedOption.extend({ isUnique: {
+    array: model.options,
+    predicate: function (opt, selectedVal) {
+        return ko.utils.unwrapObservable(opt.id) === selectedVal;
+    }
+}});
+*/
 
 ko.validation.rules['isUnique'] = {
     validator: function (newVal, options) {
@@ -360,4 +372,4 @@ ko.validation.rules['isUnique'] = {
     },
     message: 'This value is a duplicate',
 };
-````
+```
