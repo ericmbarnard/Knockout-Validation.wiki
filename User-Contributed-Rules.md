@@ -246,7 +246,7 @@ ko.validation.rules['conditional_required'] = {
 //Example:
 //
 //self.cardNumber.extend({ creditCard: self.cardType });
-validation.rules['creditCard'] = {
+ko.validation.rules['creditCard'] = {
 	getValue: function (o) {
 		return (typeof o === 'function' ? o() : o);
 	},
